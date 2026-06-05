@@ -24,6 +24,7 @@
         body {
             color: var(--texto-oscuro);
             background-color: var(--blanco);
+            scroll-behavior: smooth;
         }
 
         /* Navegación */
@@ -75,7 +76,7 @@
         /* Banner Principal / Hero */
         .hero {
             background: linear-gradient(rgba(26, 43, 76, 0.8), rgba(26, 43, 76, 0.8)), url('https://unsplash.com') no-repeat center center/cover;
-            height: 80vh;
+            height: 70vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -111,46 +112,150 @@
             background-color: #086F4C;
         }
 
-        /* Sección de Servicios */
-        .services {
+        /* Sección de Catálogo Interactivo */
+        .catalog {
             max-width: 1200px;
             margin: 80px auto;
             padding: 0 20px;
-            text-align: center;
         }
 
-        .services h2 {
+        .section-title {
+            text-align: center;
             color: var(--azul-oscuro);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             font-size: 2rem;
         }
 
-        .grid-services {
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background-color: var(--gris-claro);
+            color: var(--azul-oscuro);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--verde-esmeralda);
+            color: var(--blanco);
+        }
+
+        .grid-catalog {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
-        .card {
-            background-color: var(--gris-claro);
-            padding: 40px 20px;
+        .property-card {
+            background: var(--blanco);
             border-radius: 8px;
-            transition: transform 0.3s;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        .property-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
         }
 
-        .card h3 {
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-tag {
+            background-color: var(--gris-claro);
+            color: var(--verde-esmeralda);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .property-title {
             color: var(--azul-oscuro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .property-price {
+            font-size: 1.3rem;
+            color: var(--verde-esmeralda);
+            font-weight: bold;
             margin-bottom: 15px;
         }
 
-        /* Responsivo */
+        /* Sección de Contacto */
+        .contact-section {
+            background-color: var(--gris-claro);
+            padding: 80px 20px;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--azul-oscuro);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CCCCCC;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .btn-submit {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--verde-esmeralda);
+        }
+
         @media (max-width: 768px) {
             .nav-links { display: none; }
             .hero h1 { font-size: 2rem; }
+            .contact-container { padding: 20px; }
         }
     </style>
 </head>
@@ -162,9 +267,7 @@
             <div class="logo">Habita<span>Plus</span></div>
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Servicios</a></li>
                 <li><a href="#catalogo">Propiedades</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </div>
@@ -174,27 +277,50 @@
     <section class="hero" id="inicio">
         <h1>Tu espacio ideal, con un valor superior</h1>
         <p>Encuentra lotes, casas y apartamentos con el respaldo de una gestión integral y transparente.</p>
-        <a href="#catalogo" class="btn-cta">Ver Propiedades</a>
+        <a href="#catalogo" class="btn-cta">Ver Catálogo</a>
     </section>
 
-    <!-- Sección de Servicios -->
-    <section class="services" id="servicios">
-        <h2>Nuestras Soluciones Integrales</h2>
-        <div class="grid-services">
-            <div class="card">
-                <h3>Venta de Inmuebles</h3>
-                <p>Diversidad en lotes, casas y apartamentos adaptados a tus necesidades de vida e inversión.</p>
-            </div>
-            <div class="card">
-                <h3>Administración de Arriendos</h3>
-                <p>Nos encargamos del cobro, mantenimiento y la tranquilidad legal de tus bienes raíces.</p>
-            </div>
-            <div class="card">
-                <h3>Asesoría Especializada</h3>
-                <p>Acompañamiento financiero y legal de principio a fin en cada transacción.</p>
-            </div>
+    <!-- Catálogo Interactivo -->
+    <section class="catalog" id="catalogo">
+        <h2 class="section-title">Propiedades Destacadas</h2>
+        
+        <!-- Botones de Filtro -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProperties('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterProperties('lote')">Lotes</button>
+            <button class="filter-btn" onclick="filterProperties('casa')">Casas</button>
+            <button class="filter-btn" onclick="filterProperties('apartamento')">Apartamentos</button>
         </div>
-    </section>
 
-</body>
-</html>
+        <!-- Rejilla de Propiedades -->
+        <div class="grid-catalog" id="property-grid">
+            
+            <!-- Inmueble 1 -->
+            <div class="property-card" data-type="lote">
+                <img src="https://unsplash.com" alt="Lote" class="property-img">
+                <div class="property-info">
+                    <span class="property-tag">Lote / Terreno</span>
+                    <h3 class="property-title">Lote Campestre Praderas</h3>
+                    <p class="property-price">$120,000 USD</p>
+                    <a href="#contacto" class="btn-cta" style="padding: 8px 15px; font-size: 0.9rem;">Preguntar</a>
+                </div>
+            </div>
+
+            <!-- Inmueble 2 -->
+            <div class="property-card" data-type="casa">
+                <img src="https://unsplash.com" alt="Casa" class="property-img">
+                <div class="property-info">
+                    <span class="property-tag">Casa Residencial</span>
+                    <h3 class="property-title">Casa Moderna San Ángel</h3>
+                    <p class="property-price">$250,000 USD</p>
+                    <a href="#contacto" class="btn-cta" style="padding: 8px 15px; font-size: 0.9rem;">Preguntar</a>
+                </div>
+            </div>
+
+            <!-- Inmueble 3 -->
+            <div class="property-card" data-type="apartamento">
+                <img src="https://unsplash.com" alt="Apartamento" class="property-img">
+                <div class="property-info">
+                    <span class="property-tag">Apartamento</span>
+                    <h3 class="property-title">Apartamento Vista Alta</h3>
+                    <p class="property-price">$180,000 USD</p>
