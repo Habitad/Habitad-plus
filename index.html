@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitaPlus | Gestión Inmobiliaria Integral</title>
+    <style>
+        /* Paleta de Colores de la Marca */
+        :root {
+            --azul-oscuro: #1A2B4C;
+            --verde-esmeralda: #0A8A5F;
+            --gris-claro: #F4F6F9;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--texto-oscuro);
+            background-color: var(--blanco);
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+        }
+
+        .logo span {
+            color: var(--verde-esmeralda);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--azul-oscuro);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-esmeralda);
+        }
+
+        /* Banner Principal / Hero */
+        .hero {
+            background: linear-gradient(rgba(26, 43, 76, 0.8), rgba(26, 43, 76, 0.8)), url('https://unsplash.com') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 20px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-cta {
+            background-color: var(--verde-esmeralda);
+            color: var(--blanco);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #086F4C;
+        }
+
+        /* Sección de Servicios */
+        .services {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .services h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--gris-claro);
+            padding: 40px 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <header>
+        <div class="navbar">
+            <div class="logo">Habita<span>Plus</span></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#catalogo">Propiedades</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero" id="inicio">
+        <h1>Tu espacio ideal, con un valor superior</h1>
+        <p>Encuentra lotes, casas y apartamentos con el respaldo de una gestión integral y transparente.</p>
+        <a href="#catalogo" class="btn-cta">Ver Propiedades</a>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section class="services" id="servicios">
+        <h2>Nuestras Soluciones Integrales</h2>
+        <div class="grid-services">
+            <div class="card">
+                <h3>Venta de Inmuebles</h3>
+                <p>Diversidad en lotes, casas y apartamentos adaptados a tus necesidades de vida e inversión.</p>
+            </div>
+            <div class="card">
+                <h3>Administración de Arriendos</h3>
+                <p>Nos encargamos del cobro, mantenimiento y la tranquilidad legal de tus bienes raíces.</p>
+            </div>
+            <div class="card">
+                <h3>Asesoría Especializada</h3>
+                <p>Acompañamiento financiero y legal de principio a fin en cada transacción.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
